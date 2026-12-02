@@ -9,6 +9,14 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ### Changed
 
+- **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
+  `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
+  verified against the `SHA256SUMS`): native orchestration and a model policy —
+  `ak ps` (sessions-v1 with thresholds, herdr_server and leases), a declared pool
+  (`--only`, `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` /
+  `--failover`, and `ak fanout` (fanout-v1). `ak` interface stays 1; every change
+  is additive and nothing changes without `models.toml`.
+
 - **DeepWorkPlan Vim v1.1.1** (`DWP_VIM_TAG`, from v1.1.0; tag commit `376ace71`,
   installer sha256 `c48442f2…`, verified against the release's `install.sh.sha256`
   and the copy served at vim.deepworkplan.com): the editor's vendored pack moves to
