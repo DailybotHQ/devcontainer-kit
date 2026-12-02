@@ -9,6 +9,12 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ### Changed
 
+- **herdr-peers v2.4.0** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
+  `6807ce26`, `SHA256SUMS` sha256 `03cd6701…`, all 50 entries verified file by file
+  against the tag's source, 37 skill files): protocol stays 2, additive —
+  per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`), `pending[]`
+  plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1` events.
+
 - **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
   `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
   verified against the `SHA256SUMS`): native orchestration and a model policy —
