@@ -9,6 +9,16 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ### Changed
 
+- **DeepWorkPlan Vim v1.1.1** (`DWP_VIM_TAG`, from v1.1.0; tag commit `376ace71`,
+  installer sha256 `c48442f2…`, verified against the release's `install.sh.sha256`
+  and the copy served at vim.deepworkplan.com): the editor's vendored pack moves to
+  8.0.6 and its addon descriptors to devcontainer-kit v1.4.4; the editor's own
+  surface is unchanged.
+
+- **Dailybot CLI 3.29.6** (`DAILYBOT_CLI_VERSION`, from 3.29.2): the wheel's URL and
+  SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
+  re-hashed against them.
+
 - **Vendored pack:** DeepWorkPlan **8.0.6** (tag commit `8b348b9`, `SHA256SUMS` sha256
   `1f807e4c…`, all 188 files byte-identical), from 8.0.5; its descriptors pin
   devcontainer-kit v1.4.4 and coding-agents-kit v1.5.1. Repository tooling only; no
