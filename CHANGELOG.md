@@ -12,7 +12,7 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
 functionality — herdr-peers v2.4.0 and, in the agents layer, coding-agents-kit
 v1.6.0 — together with DeepWorkPlan Vim v1.1.1 and the Dailybot CLI 3.29.6; the
-repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.0. Herdr 0.9.5 and
+repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
 dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
 image carries the new pins.
 
@@ -42,12 +42,13 @@ image carries the new pins.
   SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
   re-hashed against them.
 
-- **Vendored AI Diff Reviewer v3.4.0** (from v3.3.16; tag commit `4a5b17d`, release
-  `SHA256SUMS` sha256 `737825af…`, the bundle checked against it and the 10 installed
-  files byte-identical to the bundle): a turn budget in the findings directive for
-  CLI runners with a native cap, and one retry with a raised cap after a tier-derived
-  turn-cap stop. `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped;
-  the `.review/extension.md` overrides carry over unchanged. Repository tooling only.
+- **Vendored AI Diff Reviewer v3.4.1** (from v3.3.16; tag commit `db17982`, release
+  `SHA256SUMS` sha256 `2818d18b…`, the bundle checked against it and the 10 installed
+  files byte-identical to the bundle). v3.4.0 adds a turn budget in the findings
+  directive for CLI runners with a native cap, and one retry with a raised cap after a
+  tier-derived turn-cap stop; v3.4.1 changes contributor tooling only. `skills-lock.json`,
+  the addon registry and `AGENTS.md` re-stamped; the `.review/extension.md` overrides
+  carry over unchanged. Repository tooling only.
 
 - **Vendored pack:** DeepWorkPlan **8.1.0** (tag commit `d73ecf2`, `SHA256SUMS` sha256
   `d9faaeb4…`, all 194 files byte-identical, none extra or missing), from 8.0.5 through
