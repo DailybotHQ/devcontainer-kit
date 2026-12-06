@@ -277,7 +277,7 @@ from the image's `/etc/dck/versions.env`. Every download goes through one verifi
 
 ## Status in v1.0
 
-The `agents` layer is verified end to end with coding-agents-kit `v1.5.1`
+The `agents` layer is verified end to end with coding-agents-kit `v1.6.0`
 (installed from its sha256-verified release tarball; `ak` interface 1, permissions
 `auto` by default; the `docker` test scope builds a rendered node fixture on every CI
 run: `--clis codex --supported all`, the host profile's `clis_extra = ["pi"]`, so
@@ -287,5 +287,7 @@ update` (v1.4.0) is documented human-invoked only; v1.5.0 adds the reported toke
 counts of `ak run --json` (a field the CLI does not report stays `null`) and forces
 each CLI's own ask mode under the opt-out; v1.5.1 installs npm CLIs with their
 optional packages (Codex's platform binary) and checks that each installed CLI
-starts. The `dailybot`
+starts; v1.6.0 adds native orchestration (`ak ps`, a declared account pool, a
+model policy with `--class`, `ak run --pick` / `--failover` and `ak fanout`), all
+additive and inert without a `models.toml`. The `dailybot`
 and `editor` layers are verified end to end.

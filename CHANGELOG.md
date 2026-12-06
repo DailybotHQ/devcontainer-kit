@@ -7,6 +7,15 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-06
+
+Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
+functionality — herdr-peers v2.4.0 and, in the agents layer, coding-agents-kit
+v1.6.0 — together with DeepWorkPlan Vim v1.1.1 and the Dailybot CLI 3.29.6; the
+repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.0. Herdr 0.9.5 and
+dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
+image carries the new pins.
+
 ### Changed
 
 - **herdr-peers v2.4.0** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
@@ -1208,7 +1217,8 @@ First public release. **Interface 1** (`dck doctor --json` → `"interface": 1`)
 - `install.sh` (idempotent, `--no-rc`, `--uninstall`), test suite with unit scopes
   and a real-Docker integration scope, CI on Ubuntu and macOS.
 
-[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.0
 [1.4.4]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.4
 [1.4.3]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.3
 [1.4.2]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.2
