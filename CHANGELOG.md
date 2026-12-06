@@ -33,6 +33,13 @@ interface bumps the major version and the interface number (in 0.x it bumped the
   SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
   re-hashed against them.
 
+- **Vendored AI Diff Reviewer v3.4.0** (from v3.3.16; tag commit `4a5b17d`, release
+  `SHA256SUMS` sha256 `737825af…`, the bundle checked against it and the 10 installed
+  files byte-identical to the bundle): a turn budget in the findings directive for
+  CLI runners with a native cap, and one retry with a raised cap after a tier-derived
+  turn-cap stop. `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped;
+  the `.review/extension.md` overrides carry over unchanged. Repository tooling only.
+
 - **Vendored pack:** DeepWorkPlan **8.0.6** (tag commit `8b348b9`, `SHA256SUMS` sha256
   `1f807e4c…`, all 188 files byte-identical), from 8.0.5; its descriptors pin
   devcontainer-kit v1.4.4 and coding-agents-kit v1.5.1. Repository tooling only; no
