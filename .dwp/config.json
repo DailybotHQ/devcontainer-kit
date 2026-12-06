@@ -2,7 +2,7 @@
   "addons": {
     "ai-diff-reviewer": {
       "enabled": true,
-      "version": "v3.4.1"
+      "version": "v3.4.2"
     },
     "devcontainer": {
       "enabled": true,

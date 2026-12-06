@@ -9,8 +9,9 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [1.5.1] — 2026-12-06
 
-Interface stays **2**. Patch: the dailybot layer moves to the Dailybot CLI 3.31.2.
-herdr-peers v2.4.1, coding-agents-kit v1.6.1, DeepWorkPlan Vim v1.1.2, Herdr 0.9.5
+Interface stays **2**. Patch: the dailybot layer moves to the Dailybot CLI 3.31.2 and
+the image bakes herdr-peers v2.4.2; the repository dogfoods DeepWorkPlan 8.1.4 and AI
+Diff Reviewer v3.4.2. coding-agents-kit v1.6.1, DeepWorkPlan Vim v1.1.2, Herdr 0.9.5
 and dck's own surface are unchanged.
 
 ### Changed
@@ -20,6 +21,21 @@ and dck's own surface are unchanged.
   re-hashed against them. The Dailybot agent skill v3.25.2 needs CLI 3.31.0 or newer
   for its `messenger` sub-skill and 3.30.0 or newer for `kudos --send-as-user`; a
   container with the dailybot layer now meets both after `dck init` and `dck rebuild`.
+
+- **herdr-peers v2.4.2** (`HERDR_PEERS_TAG`, from v2.4.1; peeled tag commit
+  `5d817614`, `SHA256SUMS` sha256 `0e7962f5…`, all 50 entries verified file by file
+  against the tag's source, 37 skill files): the shipped skill and helper behave as
+  in v2.4.0; protocol stays 2.
+
+- **Vendored pack:** DeepWorkPlan **8.1.4** (tag commit `7543afb`, `SHA256SUMS` sha256
+  `566f69c5…`, all 194 files byte-identical, none extra or missing), from 8.1.2. The
+  nine command delegators match their templates. Repository tooling only.
+
+- **Vendored AI Diff Reviewer v3.4.2** (from v3.4.1; tag commit `4641383`, release
+  `SHA256SUMS` sha256 `3b79dce0…`, the bundle checked against it and the 10 installed
+  files byte-identical to the bundle): contributor tooling only upstream.
+  `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped. Repository
+  tooling only.
 
 ## [1.5.0] — 2026-12-06
 
