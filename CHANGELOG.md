@@ -40,10 +40,14 @@ interface bumps the major version and the interface number (in 0.x it bumped the
   turn-cap stop. `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped;
   the `.review/extension.md` overrides carry over unchanged. Repository tooling only.
 
-- **Vendored pack:** DeepWorkPlan **8.0.6** (tag commit `8b348b9`, `SHA256SUMS` sha256
-  `1f807e4c…`, all 188 files byte-identical), from 8.0.5; its descriptors pin
-  devcontainer-kit v1.4.4 and coding-agents-kit v1.5.1. Repository tooling only; no
-  dck release.
+- **Vendored pack:** DeepWorkPlan **8.1.0** (tag commit `d73ecf2`, `SHA256SUMS` sha256
+  `d9faaeb4…`, all 194 files byte-identical, none extra or missing), from 8.0.5 through
+  8.0.6: host loops (`guide/loops.md`, the next-action step `shared/next_action.py`,
+  the headless driver `shared/loop.sh`) and the read surface `shared/plan_status.py`;
+  its descriptors pin herdr-peers v2.4.0, coding-agents-kit v1.6.0, DeepWorkPlan Vim
+  v1.1.1, AI Diff Reviewer v3.4.0, the Dailybot agent-skill v3.25.1 and
+  devcontainer-kit v1.4.4. The nine command delegators match their templates.
+  Repository tooling only.
 
 ## [1.4.4] — 2026-11-19
 
