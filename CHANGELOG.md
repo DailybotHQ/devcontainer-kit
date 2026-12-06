@@ -7,43 +7,57 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-06
+
+Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
+functionality — herdr-peers v2.4.1 and, in the agents layer, coding-agents-kit
+v1.6.1 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
+repository dogfoods DeepWorkPlan 8.1.2 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
+dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
+image carries the new pins.
+
 ### Changed
 
-- **herdr-peers v2.4.0** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
-  `6807ce26`, `SHA256SUMS` sha256 `03cd6701…`, all 50 entries verified file by file
-  against the tag's source, 37 skill files): protocol stays 2, additive —
-  per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`), `pending[]`
-  plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1` events.
+- **herdr-peers v2.4.1** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
+  `e19acfbc`, `SHA256SUMS` sha256 `efc322c7…`, all 50 entries verified file by file
+  against the tag's source, 37 skill files): protocol stays 2, additive since
+  v2.2.1 — per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`),
+  `pending[]` plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1`
+  events (all from v2.4.0; v2.4.1 ships the same skill and helper behavior).
 
-- **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
-  `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
-  verified against the `SHA256SUMS`): native orchestration and a model policy —
-  `ak ps` (sessions-v1 with thresholds, herdr_server and leases), a declared pool
-  (`--only`, `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` /
-  `--failover`, and `ak fanout` (fanout-v1). `ak` interface stays 1; every change
-  is additive and nothing changes without `models.toml`.
+- **coding-agents-kit v1.6.1** (`AGENTKIT_TAG`, from v1.5.1; tag commit `079b40d`,
+  `SHA256SUMS` sha256 `d3dc0c9a…`, tarball sha256 `2356870c…`, re-hashed after
+  download): native orchestration and a model policy, from v1.6.0 — `ak ps`
+  (sessions-v1 with thresholds, herdr_server and leases), a declared pool (`--only`,
+  `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` / `--failover`, and
+  `ak fanout` (fanout-v1). `ak` interface stays 1; every change is additive and
+  nothing changes without `models.toml`. v1.6.1 changes no runtime behavior.
 
-- **DeepWorkPlan Vim v1.1.1** (`DWP_VIM_TAG`, from v1.1.0; tag commit `376ace71`,
-  installer sha256 `c48442f2…`, verified against the release's `install.sh.sha256`
-  and the copy served at vim.deepworkplan.com): the editor's vendored pack moves to
-  8.0.6 and its addon descriptors to devcontainer-kit v1.4.4; the editor's own
-  surface is unchanged.
+- **DeepWorkPlan Vim v1.1.2** (`DWP_VIM_TAG`, from v1.1.0; tag commit `7583bed9`,
+  installer sha256 `bf67f7a5…`, re-hashed after download and equal to the release's
+  `install.sh.sha256` and `SHA256SUMS`): the editor's vendored pack moves to 8.1.0
+  and its harness to herdr-peers v2.4.0; the editor's own surface is unchanged. The
+  image installs from the versioned release asset.
 
 - **Dailybot CLI 3.29.6** (`DAILYBOT_CLI_VERSION`, from 3.29.2): the wheel's URL and
   SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
   re-hashed against them.
 
-- **Vendored AI Diff Reviewer v3.4.0** (from v3.3.16; tag commit `4a5b17d`, release
-  `SHA256SUMS` sha256 `737825af…`, the bundle checked against it and the 10 installed
-  files byte-identical to the bundle): a turn budget in the findings directive for
-  CLI runners with a native cap, and one retry with a raised cap after a tier-derived
-  turn-cap stop. `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped;
-  the `.review/extension.md` overrides carry over unchanged. Repository tooling only.
+- **Vendored AI Diff Reviewer v3.4.1** (from v3.3.16; tag commit `db17982`, release
+  `SHA256SUMS` sha256 `2818d18b…`, the bundle checked against it and the 10 installed
+  files byte-identical to the bundle). v3.4.0 adds a turn budget in the findings
+  directive for CLI runners with a native cap, and one retry with a raised cap after a
+  tier-derived turn-cap stop; v3.4.1 changes contributor tooling only. `skills-lock.json`,
+  the addon registry and `AGENTS.md` re-stamped; the `.review/extension.md` overrides
+  carry over unchanged. Repository tooling only.
 
-- **Vendored pack:** DeepWorkPlan **8.0.6** (tag commit `8b348b9`, `SHA256SUMS` sha256
-  `1f807e4c…`, all 188 files byte-identical), from 8.0.5; its descriptors pin
-  devcontainer-kit v1.4.4 and coding-agents-kit v1.5.1. Repository tooling only; no
-  dck release.
+- **Vendored pack:** DeepWorkPlan **8.1.2** (tag commit `4cce02b`, `SHA256SUMS` sha256
+  `52478339…`, all 194 files byte-identical, none extra or missing), from 8.0.5:
+  host loops (`guide/loops.md`, the next-action step `shared/next_action.py`, the
+  headless driver `shared/loop.sh`) and the read surface `shared/plan_status.py`
+  from 8.1.0, 8.1.1's fixes for unattended loops, and 8.1.2's Dailybot agent-skill
+  v3.25.2 descriptor. The nine command delegators match their templates. Repository
+  tooling only.
 
 ## [1.4.4] — 2026-11-19
 
@@ -1204,7 +1218,8 @@ First public release. **Interface 1** (`dck doctor --json` → `"interface": 1`)
 - `install.sh` (idempotent, `--no-rc`, `--uninstall`), test suite with unit scopes
   and a real-Docker integration scope, CI on Ubuntu and macOS.
 
-[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.0
 [1.4.4]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.4
 [1.4.3]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.3
 [1.4.2]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.2
