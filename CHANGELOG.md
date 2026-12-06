@@ -11,7 +11,7 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
 functionality — herdr-peers v2.4.0 and, in the agents layer, coding-agents-kit
-v1.6.0 — together with DeepWorkPlan Vim v1.1.1 and the Dailybot CLI 3.29.6; the
+v1.6.0 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
 repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
 dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
 image carries the new pins.
@@ -32,11 +32,11 @@ image carries the new pins.
   `--failover`, and `ak fanout` (fanout-v1). `ak` interface stays 1; every change
   is additive and nothing changes without `models.toml`.
 
-- **DeepWorkPlan Vim v1.1.1** (`DWP_VIM_TAG`, from v1.1.0; tag commit `376ace71`,
-  installer sha256 `c48442f2…`, verified against the release's `install.sh.sha256`
-  and the copy served at vim.deepworkplan.com): the editor's vendored pack moves to
-  8.0.6 and its addon descriptors to devcontainer-kit v1.4.4; the editor's own
-  surface is unchanged.
+- **DeepWorkPlan Vim v1.1.2** (`DWP_VIM_TAG`, from v1.1.0; tag commit `7583bed9`,
+  installer sha256 `bf67f7a5…`, re-hashed after download and equal to the release's
+  `install.sh.sha256` and `SHA256SUMS`): the editor's vendored pack moves to 8.1.0
+  and its harness to herdr-peers v2.4.0; the editor's own surface is unchanged. The
+  image installs from the versioned release asset.
 
 - **Dailybot CLI 3.29.6** (`DAILYBOT_CLI_VERSION`, from 3.29.2): the wheel's URL and
   SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
