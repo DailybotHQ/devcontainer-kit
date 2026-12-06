@@ -12,7 +12,7 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
 functionality — herdr-peers v2.4.1 and, in the agents layer, coding-agents-kit
 v1.6.1 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
-repository dogfoods DeepWorkPlan 8.1.1 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
+repository dogfoods DeepWorkPlan 8.1.2 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
 dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
 image carries the new pins.
 
@@ -51,12 +51,13 @@ image carries the new pins.
   the addon registry and `AGENTS.md` re-stamped; the `.review/extension.md` overrides
   carry over unchanged. Repository tooling only.
 
-- **Vendored pack:** DeepWorkPlan **8.1.1** (tag commit `b4a3ddb`, `SHA256SUMS` sha256
-  `2456a642…`, all 194 files byte-identical, none extra or missing), from 8.0.5:
+- **Vendored pack:** DeepWorkPlan **8.1.2** (tag commit `4cce02b`, `SHA256SUMS` sha256
+  `52478339…`, all 194 files byte-identical, none extra or missing), from 8.0.5:
   host loops (`guide/loops.md`, the next-action step `shared/next_action.py`, the
   headless driver `shared/loop.sh`) and the read surface `shared/plan_status.py`
-  from 8.1.0, and 8.1.1's fixes for unattended loops. The nine command delegators
-  match their templates. Repository tooling only.
+  from 8.1.0, 8.1.1's fixes for unattended loops, and 8.1.2's Dailybot agent-skill
+  v3.25.2 descriptor. The nine command delegators match their templates. Repository
+  tooling only.
 
 ## [1.4.4] — 2026-11-19
 
