@@ -11,8 +11,8 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
 functionality — herdr-peers v2.4.1 and, in the agents layer, coding-agents-kit
-v1.6.0 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
-repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
+v1.6.1 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
+repository dogfoods DeepWorkPlan 8.1.1 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
 dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
 image carries the new pins.
 
@@ -25,13 +25,13 @@ image carries the new pins.
   `pending[]` plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1`
   events (all from v2.4.0; v2.4.1 ships the same skill and helper behavior).
 
-- **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
-  `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
-  verified against the `SHA256SUMS`): native orchestration and a model policy —
-  `ak ps` (sessions-v1 with thresholds, herdr_server and leases), a declared pool
-  (`--only`, `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` /
-  `--failover`, and `ak fanout` (fanout-v1). `ak` interface stays 1; every change
-  is additive and nothing changes without `models.toml`.
+- **coding-agents-kit v1.6.1** (`AGENTKIT_TAG`, from v1.5.1; tag commit `079b40d`,
+  `SHA256SUMS` sha256 `d3dc0c9a…`, tarball sha256 `2356870c…`, re-hashed after
+  download): native orchestration and a model policy, from v1.6.0 — `ak ps`
+  (sessions-v1 with thresholds, herdr_server and leases), a declared pool (`--only`,
+  `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` / `--failover`, and
+  `ak fanout` (fanout-v1). `ak` interface stays 1; every change is additive and
+  nothing changes without `models.toml`. v1.6.1 changes no runtime behavior.
 
 - **DeepWorkPlan Vim v1.1.2** (`DWP_VIM_TAG`, from v1.1.0; tag commit `7583bed9`,
   installer sha256 `bf67f7a5…`, re-hashed after download and equal to the release's
@@ -51,14 +51,12 @@ image carries the new pins.
   the addon registry and `AGENTS.md` re-stamped; the `.review/extension.md` overrides
   carry over unchanged. Repository tooling only.
 
-- **Vendored pack:** DeepWorkPlan **8.1.0** (tag commit `d73ecf2`, `SHA256SUMS` sha256
-  `d9faaeb4…`, all 194 files byte-identical, none extra or missing), from 8.0.5 through
-  8.0.6: host loops (`guide/loops.md`, the next-action step `shared/next_action.py`,
-  the headless driver `shared/loop.sh`) and the read surface `shared/plan_status.py`;
-  its descriptors pin herdr-peers v2.4.0, coding-agents-kit v1.6.0, DeepWorkPlan Vim
-  v1.1.1, AI Diff Reviewer v3.4.0, the Dailybot agent-skill v3.25.1 and
-  devcontainer-kit v1.4.4. The nine command delegators match their templates.
-  Repository tooling only.
+- **Vendored pack:** DeepWorkPlan **8.1.1** (tag commit `b4a3ddb`, `SHA256SUMS` sha256
+  `2456a642…`, all 194 files byte-identical, none extra or missing), from 8.0.5:
+  host loops (`guide/loops.md`, the next-action step `shared/next_action.py`, the
+  headless driver `shared/loop.sh`) and the read surface `shared/plan_status.py`
+  from 8.1.0, and 8.1.1's fixes for unattended loops. The nine command delegators
+  match their templates. Repository tooling only.
 
 ## [1.4.4] — 2026-11-19
 
