@@ -9,6 +9,37 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ### Changed
 
+- **herdr-peers v2.4.0** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
+  `6807ce26`, `SHA256SUMS` sha256 `03cd6701…`, all 50 entries verified file by file
+  against the tag's source, 37 skill files): protocol stays 2, additive —
+  per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`), `pending[]`
+  plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1` events.
+
+- **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
+  `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
+  verified against the `SHA256SUMS`): native orchestration and a model policy —
+  `ak ps` (sessions-v1 with thresholds, herdr_server and leases), a declared pool
+  (`--only`, `AGENTKIT_POOL`), model policy with `--class`, `ak run --pick` /
+  `--failover`, and `ak fanout` (fanout-v1). `ak` interface stays 1; every change
+  is additive and nothing changes without `models.toml`.
+
+- **DeepWorkPlan Vim v1.1.1** (`DWP_VIM_TAG`, from v1.1.0; tag commit `376ace71`,
+  installer sha256 `c48442f2…`, verified against the release's `install.sh.sha256`
+  and the copy served at vim.deepworkplan.com): the editor's vendored pack moves to
+  8.0.6 and its addon descriptors to devcontainer-kit v1.4.4; the editor's own
+  surface is unchanged.
+
+- **Dailybot CLI 3.29.6** (`DAILYBOT_CLI_VERSION`, from 3.29.2): the wheel's URL and
+  SHA-256 (`66246451…`) are PyPI's for the release, and the downloaded wheel was
+  re-hashed against them.
+
+- **Vendored AI Diff Reviewer v3.4.0** (from v3.3.16; tag commit `4a5b17d`, release
+  `SHA256SUMS` sha256 `737825af…`, the bundle checked against it and the 10 installed
+  files byte-identical to the bundle): a turn budget in the findings directive for
+  CLI runners with a native cap, and one retry with a raised cap after a tier-derived
+  turn-cap stop. `skills-lock.json`, the addon registry and `AGENTS.md` re-stamped;
+  the `.review/extension.md` overrides carry over unchanged. Repository tooling only.
+
 - **Vendored pack:** DeepWorkPlan **8.0.6** (tag commit `8b348b9`, `SHA256SUMS` sha256
   `1f807e4c…`, all 188 files byte-identical), from 8.0.5; its descriptors pin
   devcontainer-kit v1.4.4 and coding-agents-kit v1.5.1. Repository tooling only; no
