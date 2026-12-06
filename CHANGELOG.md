@@ -10,7 +10,7 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 ## [1.5.0] — 2026-12-06
 
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
-functionality — herdr-peers v2.4.0 and, in the agents layer, coding-agents-kit
+functionality — herdr-peers v2.4.1 and, in the agents layer, coding-agents-kit
 v1.6.0 — together with DeepWorkPlan Vim v1.1.2 and the Dailybot CLI 3.29.6; the
 repository dogfoods DeepWorkPlan 8.1.0 and AI Diff Reviewer v3.4.1. Herdr 0.9.5 and
 dck's own surface are unchanged. Upgrade with `dck init` and `dck rebuild` so the
@@ -18,11 +18,12 @@ image carries the new pins.
 
 ### Changed
 
-- **herdr-peers v2.4.0** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
-  `6807ce26`, `SHA256SUMS` sha256 `03cd6701…`, all 50 entries verified file by file
-  against the tag's source, 37 skill files): protocol stays 2, additive —
-  per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`), `pending[]`
-  plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1` events.
+- **herdr-peers v2.4.1** (`HERDR_PEERS_TAG`, from v2.2.1; peeled tag commit
+  `e19acfbc`, `SHA256SUMS` sha256 `efc322c7…`, all 50 entries verified file by file
+  against the tag's source, 37 skill files): protocol stays 2, additive since
+  v2.2.1 — per-agent account/usage in `plans-v1`/`fleet-v1` (from `ak ps`),
+  `pending[]` plans, autopilot `--handoff` and `--adopt`, and new `plan-event-v1`
+  events (all from v2.4.0; v2.4.1 ships the same skill and helper behavior).
 
 - **coding-agents-kit v1.6.0** (`AGENTKIT_TAG`, from v1.5.1; tag commit `70a413d`,
   `SHA256SUMS` sha256 `d41f4b10…`, tarball sha256 `edaf3c14…`, all 81 release files
