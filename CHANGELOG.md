@@ -7,6 +7,20 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [Unreleased]
 
+## [1.5.1] — 2026-12-06
+
+Interface stays **2**. Patch: the dailybot layer moves to the Dailybot CLI 3.31.2.
+herdr-peers v2.4.1, coding-agents-kit v1.6.1, DeepWorkPlan Vim v1.1.2, Herdr 0.9.5
+and dck's own surface are unchanged.
+
+### Changed
+
+- **Dailybot CLI 3.31.2** (`DAILYBOT_CLI_VERSION`, from 3.29.6): the wheel's URL and
+  SHA-256 (`4ecb490c…`) are PyPI's for the release, and the downloaded wheel was
+  re-hashed against them. The Dailybot agent skill v3.25.2 needs CLI 3.31.0 or newer
+  for its `messenger` sub-skill and 3.30.0 or newer for `kudos --send-as-user`; a
+  container with the dailybot layer now meets both after `dck init` and `dck rebuild`.
+
 ## [1.5.0] — 2026-12-06
 
 Interface stays **2**. Minor: the image bakes new, backwards-compatible upstream
@@ -1218,7 +1232,8 @@ First public release. **Interface 1** (`dck doctor --json` → `"interface": 1`)
 - `install.sh` (idempotent, `--no-rc`, `--uninstall`), test suite with unit scopes
   and a real-Docker integration scope, CI on Ubuntu and macOS.
 
-[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.1
 [1.5.0]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.0
 [1.4.4]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.4
 [1.4.3]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.4.3
