@@ -45,7 +45,7 @@ safe defaults and tests. Built on the [Dev Containers](https://containers.dev) s
 
 Every external input of the image is pinned — by digest, or by version and checksum — in
 [`images/versions.env`](images/versions.env): this release installs coding-agents-kit
-v1.6.1, herdr-peers v2.4.1, Herdr 0.9.5 and DeepWorkPlan Vim v1.1.2.
+v1.6.1, herdr-peers v2.4.2, Herdr 0.9.5 and DeepWorkPlan Vim v1.1.2.
 
 ## Install
 
@@ -53,11 +53,11 @@ Requires bash 3.2+ and python3 ≥ 3.11 on a Linux or macOS host; Docker (Deskto
 colima or Engine) with Compose v2 for the container verbs.
 
 ```bash
-git clone --branch v1.5.0 https://github.com/DailybotHQ/devcontainer-kit
-( cd devcontainer-kit && curl -fsSLO https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.5.0/SHA256SUMS \
+git clone --branch v1.5.1 https://github.com/DailybotHQ/devcontainer-kit
+( cd devcontainer-kit && curl -fsSLO https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.5.1/SHA256SUMS \
     && shasum -a 256 -c SHA256SUMS )   # optional: verify the checkout against the release
 ./devcontainer-kit/install.sh          # --no-rc for scripted installs, --uninstall to remove
-dck --version                          # devcontainer-kit 1.5.0
+dck --version                          # devcontainer-kit 1.5.1
 ```
 
 `install.sh` copies the kit to `~/.local/share/dck` and adds one guarded PATH block to
