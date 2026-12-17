@@ -80,7 +80,7 @@ identical otherwise.
 The Dockerfile `dck init` renders runs the same `install.sh` and `editor.sh`
 (vendored into `docker/local/<service>/dck/` with a `VERSION` stamp) and adds:
 
-- **herdr-peers v2.4.2** (`images/common/peers.sh`): fetched from its tag's source,
+- **herdr-peers v2.4.3** (`images/common/peers.sh`): fetched from its tag's source,
   every file checked against that release's `SHA256SUMS`, itself pinned by sha256;
   installed at `/usr/local/share/dck/skills/herdr-peers` with `/usr/local/bin/herdr-peers`,
   next to Herdr's own skill (`herdr --skill`, matching the pinned binary). The
@@ -106,7 +106,7 @@ appears under `images/`.
 One file pins every input: base images (and the `uv` image) by tag **and** digest,
 each tool by version **and** SHA-256 per architecture (amd64, arm64),
 deepworkplan-vim by tag, commit **and** installer SHA-256, and the opt-in layers'
-inputs — coding-agents-kit **v1.6.2** (`AGENTKIT_TAG`, tarball `AGENTKIT_SHA256`),
+inputs — coding-agents-kit **v1.7.1** (`AGENTKIT_TAG`, tarball `AGENTKIT_SHA256`),
 Node **24.22.3** for the agents layer, the Dailybot CLI **3.31.4** wheel and uv
 **0.12.24** for the dailybot layer. `images/common/install.sh` and
 `images/common/editor.sh` download through a `fetch()` that refuses a checksum
