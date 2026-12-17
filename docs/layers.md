@@ -289,6 +289,9 @@ each CLI's own ask mode under the opt-out; v1.5.1 installs npm CLIs with their
 optional packages (Codex's platform binary) and checks that each installed CLI
 starts; v1.6.0 adds native orchestration (`ak ps`, a declared account pool, a
 model policy with `--class`, `ak run --pick` / `--failover` and `ak fanout`), all
-additive and inert without a `models.toml`; v1.6.1 and v1.6.2 change no runtime behavior; v1.7.0 adds Omarchy support, Qwen Code and
-kinds for a local model server, and v1.7.1 raises those kinds' default output limit. The `dailybot`
+additive and inert without a `models.toml`; v1.6.1 and v1.6.2 change no runtime behavior.
+v1.7.0 adds Omarchy support, Qwen Code and kinds for a local model server, and
+v1.7.1 raises those kinds' default output limit; the layer's `KINDS` list does
+not expose `qwen` or the `*-local` kinds yet, so dck installs and launches the
+same CLIs as before. The `dailybot`
 and `editor` layers are verified end to end.

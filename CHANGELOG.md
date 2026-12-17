@@ -20,7 +20,8 @@ DeepWorkPlan Vim v1.1.4 and the Dailybot CLI pin are unchanged.
   release `SHA256SUMS` sha256 `62a1083f…`, tarball sha256 `004a27b4…`): v1.7.0 adds
   Omarchy support, Qwen Code and kinds for a local model server (LM Studio, Ollama,
   llama.cpp, vLLM); v1.7.1 raises those kinds' default output limit to 8192 tokens.
-  Its interface stays 1 and the agents layer installs it as before.
+  Its interface stays 1 and the agents layer installs it as before; dck does not
+  expose the new `qwen` or `*-local` kinds yet.
 
 - **herdr-peers v2.4.3** (`HERDR_PEERS_TAG`, from v2.4.2; tag commit `a24e2016`,
   release `SHA256SUMS` sha256 `b083f0fc…`, 37 skill files): the autopilot's prompts
