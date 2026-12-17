@@ -7,6 +7,36 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [Unreleased]
 
+## [1.5.3] — 2026-12-17
+
+Interface stays **2**. Patch: the pinned inputs follow the ecosystem round —
+coding-agents-kit v1.7.1 and herdr-peers v2.4.3 — and the repository dogfoods
+DeepWorkPlan 8.1.7 and AI Diff Reviewer v3.4.5. dck's own surface, Herdr 0.9.5,
+DeepWorkPlan Vim v1.1.4 and the Dailybot CLI pin are unchanged.
+
+### Changed
+
+- **coding-agents-kit v1.7.1** (`AGENTKIT_TAG`, from v1.6.2; tag commit `a0dbf641`,
+  release `SHA256SUMS` sha256 `62a1083f…`, tarball sha256 `004a27b4…`): v1.7.0 adds
+  Omarchy support, Qwen Code and kinds for a local model server (LM Studio, Ollama,
+  llama.cpp, vLLM); v1.7.1 raises those kinds' default output limit to 8192 tokens.
+  Its interface stays 1 and the agents layer installs it as before; dck does not
+  expose the new `qwen` or `*-local` kinds yet.
+
+- **herdr-peers v2.4.3** (`HERDR_PEERS_TAG`, from v2.4.2; tag commit `a24e2016`,
+  release `SHA256SUMS` sha256 `b083f0fc…`, 37 skill files): the autopilot's prompts
+  no longer claim an approval they do not hold. Protocol and wire formats unchanged.
+
+- **Vendored pack:** DeepWorkPlan **8.1.7** (tag commit `c4e92eb`, `SHA256SUMS` sha256
+  `9f27367e…`, all 194 files byte-identical, none extra or missing), from 8.1.5: a v8
+  plan is never reported done while its Final Review is owed, and gate evidence is
+  bound to the declared check. Repository tooling only.
+
+- **Vendored AI Diff Reviewer v3.4.5** (from v3.4.4; tag commit `60935be`, release
+  `SHA256SUMS` sha256 `a3b50556…`, the installed skill byte-identical to the verified
+  release tarball). `skills-lock.json`, the addon registry and `AGENTS.md`
+  re-stamped. Repository tooling only.
+
 ## [1.5.2] — 2026-12-06
 
 Interface stays **2**. Patch: every pinned input moves to the latest release of the
@@ -1279,7 +1309,8 @@ First public release. **Interface 1** (`dck doctor --json` → `"interface": 1`)
 - `install.sh` (idempotent, `--no-rc`, `--uninstall`), test suite with unit scopes
   and a real-Docker integration scope, CI on Ubuntu and macOS.
 
-[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.3
 [1.5.2]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.2
 [1.5.1]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.1
 [1.5.0]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.0

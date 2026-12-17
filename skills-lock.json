@@ -1,17 +1,17 @@
 {
   "skills": {
     "ai-diff-reviewer": {
-      "commit": "cd1030368c00c74bf70e2f18de1ab03003bca2ec",
-      "computedHash": "30a9c5e4191993d637597681b2ea4d6ae8724fb4586f4381cc24443d3b81ad17",
-      "ref": "v3.4.4",
+      "commit": "60935be3bc39cc8707454940edeb5c636db0a814",
+      "computedHash": "5109f5bb0f8d1db31f9ed513de2c701f6f1e87e359d21320aefe183dcdc8301d",
+      "ref": "v3.4.5",
       "skillPath": "skills/ai-diff-reviewer/SKILL.md",
       "source": "DailybotHQ/ai-diff-reviewer",
       "sourceType": "github"
     },
     "deepworkplan": {
-      "commit": "ebda4d8b05e382f0518d1c9ece51fdaac1e0695b",
-      "computedHash": "692b1b377061da3ddd0395851502ce60bea6b8cff44730a511b3bba2a0edf134",
-      "ref": "v8.1.5",
+      "commit": "c4e92ebe300002806ea31085e1ac7c637a610967",
+      "computedHash": "b54c2ba67045394d683628509d4ade92a508273ccd148d937b810cba46843c5f",
+      "ref": "v8.1.7",
       "skillPath": "skills/deepworkplan/SKILL.md",
       "source": "DailybotHQ/deepworkplan-skill",
       "sourceType": "github"
