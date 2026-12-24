@@ -182,11 +182,11 @@ test_node_fixture_end_to_end() {
   assert_match "$RUN_OUT" '^daemon_auto_start +[a-z ]+ +false$' "and Codex itself reads daemon_auto_start = false"
   assert_contains "$(cat "$IT_REPO/docker/local/docker-compose.yaml")" "set AGENTKIT_PERMISSIONS=ask in ./app/.env" "the opt-out is documented in compose"
 
-  # 9. The editor: DeepWorkPlan Vim at its pinned tag, plugins built.
+  # 9. The editor: DeepWorkPlan Vim at its pinned tag, its self-check passed at build time.
   local dtag; dtag="$(sed -n 's/^DWP_VIM_TAG=//p' "$DCK_REPO/images/versions.env")"
   dev shell -c 'git -C ~/.config/nvim describe --tags; timeout 120 nvim --headless +qa && echo nvim-ok'
   assert_contains "$RUN_OUT" "$dtag" "nvim is DeepWorkPlan Vim $dtag"
-  assert_contains "$RUN_OUT" "nvim-ok" "nvim starts headless with the baked-in plugins"
+  assert_contains "$RUN_OUT" "nvim-ok" "nvim starts headless"
 
   # Host accounts: the env file is rewritten on every `dck up`; a running
   # container must see the new file without a recreate (the directory is bound).

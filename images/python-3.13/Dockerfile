@@ -1,6 +1,6 @@
 # devcontainer-kit base image — flavour python-3.13.
-# Project runtime: Python 3.13 + uv. Debian's nodejs/npm only for the editor's
-# plugins; the agents layer adds the pinned Node.
+# Project runtime: Python 3.13 + uv. Debian's nodejs/npm;
+# the agents layer adds the pinned Node.
 # Agent-free by design: no coding-agent CLI and no agent tooling (docs/images.md).
 # Build from the repository root:
 #   docker build -f images/python-3.13/Dockerfile -t dck-base:python-3.13 .

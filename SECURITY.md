@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| `v1.5.3` (latest) | yes |
+| `v1.6.0` (latest) | yes |
+| `v1.5.3` | yes |
 | `v1.5.2` | yes |
 | `v1.5.1` | yes |
 | `v1.5.0` | yes |

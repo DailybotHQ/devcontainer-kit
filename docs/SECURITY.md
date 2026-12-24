@@ -317,13 +317,7 @@ possible only by an explicit edit outside the managed blocks.
 - GitHub Actions are pinned by commit SHA. Only the image workflow can write
   packages. Images are built with provenance and an SBOM.
 - Known limits: the Neovim checksums were computed at pin time (the release
-  publishes none); deepworkplan-vim's plugins (about 40) are installed at
-  build time by its own installer, each at the commit the pinned release fixes
-  in `pckr/lockfile.lua` (from v0.5.1; `--strict` fails the build when a plugin
-  or pckr is away from its lock entry), so two builds of the same pins install
-  the same plugin commits; those commits are fetched from each plugin's
-  upstream repository and verified by commit hash, not by a separate checksum
-  or signature; Debian's `nodejs`/`npm` in `python-3.13` and `debian` come
+  publishes none); Debian's `nodejs`/`npm` in `python-3.13` and `debian` come
   from the distribution's signed archive; coding-agents-kit itself is
   verified, but its installer then installs each CLI through the vendor's
   channel; the Dailybot CLI's dependencies are resolved by uv at build time.
