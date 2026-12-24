@@ -56,7 +56,7 @@ VENDORED = (
     ("layers/dailybot.sh", "lib/layers/dailybot.sh"),
 )
 # Per flavour: the base-image pin in versions.env and the extra apt packages
-# install.sh adds (the editor's plugins need python3-venv / nodejs).
+# install.sh adds.
 FLAVOUR_BASE = {"node-24": "BASE_NODE", "python-3.13": "BASE_PYTHON", "debian": "BASE_DEBIAN"}
 FLAVOUR_APT = {"node-24": "python3 python3-venv", "python-3.13": "nodejs npm",
                "debian": "python3 python3-venv nodejs npm"}

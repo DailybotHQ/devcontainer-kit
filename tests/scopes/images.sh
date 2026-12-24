@@ -112,31 +112,33 @@ EOF
   EDITOR_RUNS="$(cat "$count")"
 }
 
-test_editor_install_retries_a_flaky_plugin_install() {
-  editor_retry 1 "--strict: plugins incomplete under /x — missing: nvim-cmp"
-  assert_rc 0 "one failed plugin install is retried and the build recovers"
+test_editor_install_retries_a_flaky_clone() {
+  local lost="clone from https://github.com/DailybotHQ/deepworkplan-vim.git failed"
+  editor_retry 1 "$lost"
+  assert_rc 0 "one failed clone is retried and the build recovers"
   assert_eq "$EDITOR_RUNS" "2" "the installer ran twice"
-  assert_contains "$RUN_ERR" "plugin install attempt 1/3 failed; retrying" "the retry is announced"
-  assert_contains "$RUN_ERR" "missing: nvim-cmp" "the failed attempt's own error stays visible"
+  assert_contains "$RUN_ERR" "clone attempt 1/3 failed; retrying" "the retry is announced"
+  assert_contains "$RUN_ERR" "$lost" "the failed attempt's own error stays visible"
 
-  editor_retry 2 "--strict: plugins differ from pckr/lockfile.lua — missing lualine.nvim"
-  assert_rc 0 "two failed plugin installs (lockfile check) still recover on the third"
+  editor_retry 2 "$lost"
+  assert_rc 0 "two failed clones still recover on the third"
   assert_eq "$EDITOR_RUNS" "3" "the installer ran three times"
 
-  editor_retry 1 "--strict: the headless plugin install failed or timed out (rc=124)"
-  assert_rc 0 "a timed-out headless install is retried too"
-
-  editor_retry 9 "--strict: plugins incomplete under /x — missing: nvim-cmp"
+  editor_retry 9 "$lost"
   assert_rc 1 "every attempt failing fails the build"
   assert_eq "$EDITOR_RUNS" "3" "the attempts are bounded (3)"
   assert_contains "$RUN_ERR" "still failed after 3 attempts" "the final failure says so"
 
   editor_retry 9 "checksum mismatch for nvim-linux-x86_64.tar.gz"
-  assert_rc 1 "a failure that is not a plugin install fails at once"
+  assert_rc 1 "a failure that is not a clone fails at once"
   assert_eq "$EDITOR_RUNS" "1" "and is not retried"
-  assert_contains "$RUN_ERR" "not a plugin install problem, not retried" "the reason is named"
+  assert_contains "$RUN_ERR" "not a clone problem, not retried" "the reason is named"
 
-  editor_retry 9 "--strict: nvim is not on PATH, so the plugins cannot be installed"
+  editor_retry 9 "--strict: the self-check of the installed editor failed (exit status 1)"
+  assert_rc 1 "a failed self-check fails the build"
+  assert_eq "$EDITOR_RUNS" "1" "a failed self-check is not retried (not transient)"
+
+  editor_retry 9 "--strict: Neovim is not on PATH"
   assert_eq "$EDITOR_RUNS" "1" "a missing nvim is not retried (not transient)"
   assert_contains "$(sed -n '/^# As the dev user/,$p' "$IMG/common/editor.sh")" 'install_with_retry 3 runuser -u "$DEV_USER"' "the build runs the installer through the bounded retry"
 }
@@ -147,12 +149,10 @@ test_editor_layer_uses_the_verified_installer() {
   assert_contains "$(sed -n '/^fetch() {/,/^}/p' "$ed")" "sha256sum -c" "editor.sh's fetch verifies the checksum"
   assert_contains "$(cat "$ed")" 'fetch "https://github.com/DailybotHQ/deepworkplan-vim/releases/download/${DWP_VIM_TAG}/install.sh"' "the installer is the versioned release asset"
   assert_contains "$(cat "$ed")" '"$DWP_VIM_INSTALLER_SHA256"' "the installer is checked against its pinned SHA-256"
-  assert_contains "$(cat "$ed")" '--version "${DWP_VIM_TAG#v}" --skip-packages --strict' "container mode: pinned version, no packages, strict plugin check"
+  assert_contains "$(cat "$ed")" '--version "${DWP_VIM_TAG#v}" --skip-packages --strict' "container mode: pinned version, no packages, strict self-check"
   assert_not_contains "$(grep -v '^#' "$ed")" "--nvim" "the image's own pinned Neovim is used (no --nvim)"
   assert_contains "$(cat "$ed")" 'runuser -u "$DEV_USER" -- env -i' "the installer runs as the dev user with a clean environment"
   assert_contains "$(cat "$ed")" '[ "$got" = "$DWP_VIM_COMMIT" ]' "the installed configuration is checked against its commit"
-  assert_contains "$(cat "$ed")" 'exec corepack pnpm' "flavours without pnpm get a build-only pnpm for the plugin builds"
-  assert_contains "$(cat "$ed")" 'PATH=/usr/local/bin:/usr/bin:/bin:/tmp/dck-editor/bin' "the build-only pnpm is reachable during the install only"
   for f in $FLAVOURS; do
     assert_contains "$(cat "$IMG/$f/Dockerfile")" "RUN /tmp/dck-editor/editor.sh" "$f installs the editor in its own layer"
   done
@@ -192,10 +192,10 @@ test_dev_user_and_contents() {
   for pkg in git sudo build-essential curl ca-certificates ripgrep fd-find openssh-server unzip tar gzip lua5.4 fontconfig; do
     assert_match "$(sed -n '/apt-get install/,/"\$@"/p' "$inst")" "(^|[[:space:]])$pkg([[:space:]]|$)" "apt installs $pkg"
   done
-  assert_contains "$(cat "$IMG/node-24/Dockerfile")" "install.sh node-24 python3 python3-venv" "node-24 adds python3 and venv (tooling, editor plugins)"
+  assert_contains "$(cat "$IMG/node-24/Dockerfile")" "install.sh node-24 python3 python3-venv" "node-24 adds python3 and venv (tooling)"
   assert_contains "$(cat "$IMG/debian/Dockerfile")" "install.sh debian python3 python3-venv nodejs npm" "debian adds python3, venv and Debian's nodejs/npm"
   assert_contains "$(cat "$IMG/python-3.13/Dockerfile")" "COPY --from=uv /uv /uvx /usr/local/bin/" "python-3.13 ships uv"
-  assert_contains "$(cat "$IMG/python-3.13/Dockerfile")" "install.sh python-3.13 nodejs npm" "python-3.13 adds Debian's nodejs/npm for the editor's plugins only"
+  assert_contains "$(cat "$IMG/python-3.13/Dockerfile")" "install.sh python-3.13 nodejs npm" "python-3.13 adds Debian's nodejs/npm"
   assert_contains "$(cat "$IMG/node-24/Dockerfile")" "corepack enable" "node-24 enables corepack (pnpm)"
   local f
   for f in $FLAVOURS; do

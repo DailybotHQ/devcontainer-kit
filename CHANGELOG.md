@@ -7,6 +7,40 @@ interface bumps the major version and the interface number (in 0.x it bumped the
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-24
+
+Interface stays **2**. Minor: the editor in the image is DeepWorkPlan Vim 2.0.1, a new
+editor with no plugins, and the agents layer installs coding-agents-kit v1.8.0, which
+can generate images and audio. dck's own commands and `dck.toml` are unchanged.
+
+### Upgrading
+
+- **The editor's keys and settings change** the next time you run `dck init` and
+  `dck rebuild`. Version 2 does not have version 1's plugins, plan browser, lanes view
+  or Markdown preview. To keep no editor at all, set `editor = false` under `[layers]`.
+
+### Changed
+
+- **DeepWorkPlan Vim v2.0.1** (`DWP_VIM_TAG`, from v1.1.4; tag commit `5a50117f`,
+  installer sha256 `b4343d15…` from the release's `SHA256SUMS` and
+  `install.sh.sha256`): written from scratch, under the MIT license. The install is one
+  clone at the release tag; `--strict` now fails the build when the installed editor
+  does not pass its own self-check. The build retries only a failed clone, and no
+  longer needs a build-only `pnpm`.
+
+- **coding-agents-kit v1.8.0** (`AGENTKIT_TAG`, from v1.7.1; tag commit `4e7b6cc3`,
+  release `SHA256SUMS` sha256 `9bdced6b…`, tarball sha256 `23785c3b…`): `ak image`,
+  `ak audio` and `ak media` generate files with a Codex account logged in with ChatGPT,
+  and `ak run --resume` sends another turn to a headless session. Audio also needs the
+  Sound plugin in that profile. Formats other than PNG and WAV need `ffmpeg`, which the
+  image does not install. Its interface stays 1.
+
+- **herdr-peers v2.6.0** (`HERDR_PEERS_TAG`, from v2.4.3; tag commit `3f8d0b81`,
+  release `SHA256SUMS` sha256 `d743cc6e…`, 41 skill files): a guide for asking a peer
+  for images or audio, native Windows support, and an autopilot that no longer answers
+  the brain of another machine's autopilot. When more than one machine runs an
+  autopilot, each needs v2.5.1 or later. Protocol stays 2.
+
 ## [1.5.3] — 2026-12-17
 
 Interface stays **2**. Patch: the pinned inputs follow the ecosystem round —
@@ -1309,7 +1343,8 @@ First public release. **Interface 1** (`dck doctor --json` → `"interface": 1`)
 - `install.sh` (idempotent, `--no-rc`, `--uninstall`), test suite with unit scopes
   and a real-Docker integration scope, CI on Ubuntu and macOS.
 
-[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/DailybotHQ/devcontainer-kit/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.6.0
 [1.5.3]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.3
 [1.5.2]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.2
 [1.5.1]: https://github.com/DailybotHQ/devcontainer-kit/releases/tag/v1.5.1

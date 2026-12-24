@@ -12,8 +12,8 @@ identical otherwise.
 
 | Flavour | FROM (pinned tag + digest) | Project runtime | Extra |
 | --- | --- | --- | --- |
-| `python-3.13` | `python:3.13.16-slim-trixie` | Python 3.13 + `uv` 0.12.24 | Debian's `nodejs`/`npm` for the editor's plugins only (the agents layer adds the pinned Node) |
-| `node-24` | `node:24.22.3-trixie-slim` | Node 24 + corepack (pnpm) | `python3` + `python3-venv` from apt (the tooling needs the stdlib; venv is for the editor's plugins) |
+| `python-3.13` | `python:3.13.16-slim-trixie` | Python 3.13 + `uv` 0.12.24 | Debian's `nodejs`/`npm` (the agents layer adds the pinned Node) |
+| `node-24` | `node:24.22.3-trixie-slim` | Node 24 + corepack (pnpm) | `python3` + `python3-venv` from apt (the tooling needs the stdlib) |
 | `debian` | `debian:trixie-20261005-slim` | none | `python3`, `python3-venv`, Debian's `nodejs`/`npm` from apt (the agents layer adds the pinned Node) |
 
 ## Every flavour contains
@@ -21,8 +21,9 @@ identical otherwise.
 - git, git-lfs, gh **2.102.0**, sudo for the dev user, build-essential,
   curl/ca-certificates, ripgrep, fd (`fd` → `fdfind`), less, nano, procps,
   bash-completion, tzdata, xz/unzip/tar/gzip, lua5.4, fontconfig, locales
-  (`en_US.UTF-8`) — the last few plus a Node and Python venv are what
-  deepworkplan-vim's plugins need;
+  (`en_US.UTF-8`) — lua5.4, Debian's Node and the Python venv package served the
+  editor's plugins before v2.0.0, which has none; they stay so that a repository
+  that came to use them keeps working;
 - the system git config `safe.directory = *` (the repository is bind-mounted with
   the host's ownership) and `init.defaultBranch = main`;
 - openssh-server with the hardened drop-in
@@ -36,25 +37,18 @@ identical otherwise.
   `~/.config/herdr/config.toml` (login shell, `new_cwd` = the app path (dck.toml `workspace`, default `/app`),
   `allow_nested = true`);
 - Neovim **0.12.5** (`/opt/nvim-0.12.5`, `/usr/local/bin/nvim`, SHA-256
-  pinned per architecture) and deepworkplan-vim **v1.1.4** in `~/.config/nvim`,
+  pinned per architecture) and deepworkplan-vim **v2.0.1** in `~/.config/nvim`,
   installed in its own image layer (`images/common/editor.sh`) by the
   project's official installer — the one `https://vim.deepworkplan.com/install.sh`
   serves — downloaded from the versioned release asset, checked against its
   pinned SHA-256 and then run as `dev` in container mode:
-  `bash install.sh --version 1.0.0 --skip-packages --strict`. `--strict` fails
-  the build if the headless plugin install fails, leaves a required plugin
-  missing, or leaves a plugin away from the commit deepworkplan-vim pins in
-  `pckr/lockfile.lua`, so the plugins are **baked in**, pinned, and `nvim`
-  starts ready. A plugin clone that loses a race with the network is the one
-  transient failure: when `--strict` reports a plugin problem, `editor.sh` runs
-  the installer again (a rerun updates in place and re-syncs only what is
-  missing), up to 3 attempts with a growing pause, then fails the build; any
-  other installer failure fails it at once. The
-  configuration must resolve to the pinned commit. Plugin build steps that
-  need pnpm get it on every flavour: `node-24` has it, `python-3.13` and
-  `debian` get a build-only wrapper around Debian's corepack (no `pnpm` is
-  left on their PATH). The plugin commits are pinned upstream, by the
-  release's lockfile, not by this repository ([SECURITY.md](SECURITY.md), known limits). `--nvim` is not used: the
+  `bash install.sh --version 2.0.1 --skip-packages --strict`. The editor has no
+  plugins: the install is one clone at the release tag. `--strict` fails the build
+  if the installed editor does not pass its own headless self-check. A clone that
+  the network interrupts is the one transient failure: `editor.sh` runs the
+  installer again, up to 3 attempts with a growing pause, then fails the build;
+  any other installer failure fails it at once. The configuration must resolve to
+  the pinned commit. `--nvim` is not used: the
   installer would put a second Neovim in `~/.local/bin`, which non-login SSH
   sessions (Herdr) and `docker exec` do not have on PATH, and it resolves its
   checksum through the GitHub API at build time; the image's system-wide
@@ -80,7 +74,7 @@ identical otherwise.
 The Dockerfile `dck init` renders runs the same `install.sh` and `editor.sh`
 (vendored into `docker/local/<service>/dck/` with a `VERSION` stamp) and adds:
 
-- **herdr-peers v2.4.3** (`images/common/peers.sh`): fetched from its tag's source,
+- **herdr-peers v2.6.0** (`images/common/peers.sh`): fetched from its tag's source,
   every file checked against that release's `SHA256SUMS`, itself pinned by sha256;
   installed at `/usr/local/share/dck/skills/herdr-peers` with `/usr/local/bin/herdr-peers`,
   next to Herdr's own skill (`herdr --skill`, matching the pinned binary). The
@@ -106,7 +100,7 @@ appears under `images/`.
 One file pins every input: base images (and the `uv` image) by tag **and** digest,
 each tool by version **and** SHA-256 per architecture (amd64, arm64),
 deepworkplan-vim by tag, commit **and** installer SHA-256, and the opt-in layers'
-inputs — coding-agents-kit **v1.7.1** (`AGENTKIT_TAG`, tarball `AGENTKIT_SHA256`),
+inputs — coding-agents-kit **v1.8.0** (`AGENTKIT_TAG`, tarball `AGENTKIT_SHA256`),
 Node **24.22.3** for the agents layer, the Dailybot CLI **3.31.4** wheel and uv
 **0.12.24** for the dailybot layer. `images/common/install.sh` and
 `images/common/editor.sh` download through a `fetch()` that refuses a checksum

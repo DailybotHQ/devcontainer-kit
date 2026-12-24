@@ -45,7 +45,7 @@ safe defaults and tests. Built on the [Dev Containers](https://containers.dev) s
 
 Every external input of the image is pinned — by digest, or by version and checksum — in
 [`images/versions.env`](images/versions.env): this release installs coding-agents-kit
-v1.7.1, herdr-peers v2.4.3, Herdr 0.9.5 and DeepWorkPlan Vim v1.1.4.
+v1.8.0, herdr-peers v2.6.0, Herdr 0.9.5 and DeepWorkPlan Vim v2.0.1.
 
 ## Install
 
@@ -53,11 +53,11 @@ Requires bash 3.2+ and python3 ≥ 3.11 on a Linux or macOS host; Docker (Deskto
 colima or Engine) with Compose v2 for the container verbs.
 
 ```bash
-git clone --branch v1.5.3 https://github.com/DailybotHQ/devcontainer-kit
-( cd devcontainer-kit && curl -fsSLO https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.5.3/SHA256SUMS \
+git clone --branch v1.6.0 https://github.com/DailybotHQ/devcontainer-kit
+( cd devcontainer-kit && curl -fsSLO https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.6.0/SHA256SUMS \
     && shasum -a 256 -c SHA256SUMS )   # optional: verify the checkout against the release
 ./devcontainer-kit/install.sh          # --no-rc for scripted installs, --uninstall to remove
-dck --version                          # devcontainer-kit 1.5.3
+dck --version                          # devcontainer-kit 1.6.0
 ```
 
 `install.sh` copies the kit to `~/.local/share/dck` and adds one guarded PATH block to
@@ -224,7 +224,7 @@ agent-pilotable codebase. These projects ship together; every addon is optional.
 | [coding-agents-kit](https://github.com/DailybotHQ/coding-agents-kit) | Addon: agentkit | One command for every coding agent: accounts, quota, `ak pick`, headless runs |
 | [devcontainer-kit](https://github.com/DailybotHQ/devcontainer-kit) (this repository) | Addon: devcontainer | A reproducible dev container per repository, wired to Herdr and the host's accounts |
 | [herdr-peers](https://github.com/DailybotHQ/herdr-peers) | Addon: Herdr | Ask an agent in another Herdr pane, on any machine, and get one authorized reply |
-| [deepworkplan-vim](https://github.com/DailybotHQ/deepworkplan-vim) | Addon: DeepWorkPlan Vim | The terminal editor for plans: plan browser, lanes view, Markdown viewer |
+| [deepworkplan-vim](https://github.com/DailybotHQ/deepworkplan-vim) | Addon: DeepWorkPlan Vim | The terminal editor: files, search, git review and language servers, with no plugins |
 | [ai-diff-reviewer](https://github.com/DailybotHQ/ai-diff-reviewer) | Required local review | Reviews a change set locally and in CI; every Final Review runs it |
 | [agent-skill](https://github.com/DailybotHQ/agent-skill) | Addon: Dailybot | The Dailybot agent skill: progress reports, check-ins, chat and more |
 | [deepworkplan.com](https://deepworkplan.com) ([source](https://github.com/DailybotHQ/deepworkplan-website)) | Site and hub | The methodology, specification, kit catalog and `/init.md`; coordinates the ecosystem |
@@ -267,7 +267,7 @@ AI coding agents start at [AGENTS.md](AGENTS.md).
 ## License
 
 MIT — see [LICENSE](LICENSE). Credits in [CREDITS.md](CREDITS.md). The base images
-include [deepworkplan-vim](https://github.com/DailybotHQ/deepworkplan-vim) (GPL-3.0) as a
+include [deepworkplan-vim](https://github.com/DailybotHQ/deepworkplan-vim) (MIT) as a
 separate program; devcontainer-kit's own code stays MIT.
 
 ---

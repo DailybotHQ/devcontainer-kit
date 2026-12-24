@@ -1,6 +1,6 @@
 # devcontainer-kit base image — flavour debian.
 # No project runtime. python3 from apt for the tooling; Debian's nodejs/npm and
-# python3-venv for the editor's plugins (the agents layer adds the pinned Node).
+# python3-venv (the agents layer adds the pinned Node).
 # Agent-free by design: no coding-agent CLI and no agent tooling (docs/images.md).
 # Build from the repository root:
 #   docker build -f images/debian/Dockerfile -t dck-base:debian .

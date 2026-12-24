@@ -1,6 +1,6 @@
 # devcontainer-kit base image — flavour node-24.
 # Project runtime: Node 24 + corepack (pnpm). python3 + python3-venv from apt
-# (the tooling; venv for the editor's plugins).
+# (the tooling).
 # Agent-free by design: no coding-agent CLI and no agent tooling (docs/images.md).
 # Build from the repository root:
 #   docker build -f images/node-24/Dockerfile -t dck-base:node-24 .

@@ -30,7 +30,7 @@ After changing the file, run `dck init` (it shows the diff and asks), then
 ## agents
 
 Installs [coding-agents-kit](https://github.com/DailybotHQ/coding-agents-kit)
-at the tag pinned in `images/versions.env` (`AGENTKIT_TAG`, **v1.7.1**) into the
+at the tag pinned in `images/versions.env` (`AGENTKIT_TAG`, **v1.8.0**) into the
 dev user's home, following the kit's install contract: the release tarball, verified
 against the pinned `AGENTKIT_SHA256` before it is unpacked, then `install.sh --no-rc`, then `ak install <kind>…` for the
 requested kinds (`DCK_AGENT_CLIS` plus each `INSTALL_<CLI>_CLI=true`; commas or spaces),
@@ -277,7 +277,7 @@ from the image's `/etc/dck/versions.env`. Every download goes through one verifi
 
 ## Status in v1.0
 
-The `agents` layer is verified end to end with coding-agents-kit `v1.7.1`
+The `agents` layer is verified end to end with coding-agents-kit `v1.8.0`
 (installed from its sha256-verified release tarball; `ak` interface 1, permissions
 `auto` by default; the `docker` test scope builds a rendered node fixture on every CI
 run: `--clis codex --supported all`, the host profile's `clis_extra = ["pi"]`, so
@@ -293,5 +293,8 @@ additive and inert without a `models.toml`; v1.6.1 and v1.6.2 change no runtime 
 v1.7.0 adds Omarchy support, Qwen Code and kinds for a local model server, and
 v1.7.1 raises those kinds' default output limit; the layer's `KINDS` list does
 not expose `qwen` or the `*-local` kinds yet, so dck installs and launches the
-same CLIs as before. The `dailybot`
+same CLIs as before. v1.8.0 adds `ak image` / `ak audio` and `ak run --resume`; a
+Codex account logged in with ChatGPT generates, audio also needs the Sound plugin in
+that profile, and formats other than PNG and WAV need `ffmpeg`, which the image does
+not install. The `dailybot`
 and `editor` layers are verified end to end.
